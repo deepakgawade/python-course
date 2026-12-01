@@ -52,6 +52,23 @@ def preorder(root, out):
     preorder(root.left, out)
     preorder(root.right,out)
 
+def insert(root, value):
+    if not root:
+        return Node(value)
+    if value < root.value:
+        root.left = insert(root.left, value)
+    else:
+        root.right = insert(root.right, value)
+    return root
+
+
+def build_bst(arr):
+    root = None
+    for v in arr:
+        root = insert(root, v)
+    return root
+
+
 
 
 if __name__ == "__main__":
@@ -67,3 +84,11 @@ if __name__ == "__main__":
     out = []
     postorder(root, out)
     print(f"postorder traversal result:", out)
+
+    arr1 = [5,3,7,2,4,6,8]
+
+    root_bst = build_bst(arr1)
+
+    out =[]
+    inorder(root_bst, out)
+    print(f"bst inorder trvaersal result:", out)
