@@ -68,7 +68,24 @@ def build_bst(arr):
         root = insert(root, v)
     return root
 
+def kth_smallest(root, k):
+    out=[]
+    inorder(root, out)
+    return out[k-1]
+#instead of running through whole tree we can stop as soon we find the index
 
+def kth__smallest(root, k):
+    stack, curr = [], root
+
+    while curr or stack:
+        while curr:
+            stack.append(curr)
+            curr = curr.left
+        curr = stack.pop()
+        k-=1
+        if k==0:
+            return curr.value
+        curr = curr.right
 
 
 if __name__ == "__main__":
@@ -92,3 +109,10 @@ if __name__ == "__main__":
     out =[]
     inorder(root_bst, out)
     print(f"bst inorder trvaersal result:", out)
+    k=4
+    # number = kth_smallest(root_bst,k)
+    # print(f"{k}th  result:", number)
+
+    number = kth__smallest(root_bst,k)
+    print(f"{k}th  result:", number)
+
