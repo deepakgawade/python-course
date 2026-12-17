@@ -15,6 +15,30 @@ def build_tree_from_array(arr, i=0, depth=0):
     return Node(arr[i], build_tree_from_array(arr, 2*i+1, depth+1), build_tree_from_array(arr, 2*i+2, depth+1))
 
 
+
+def all_traversal(root):
+    pre, ino, post =[],[],[]
+
+    stack = [[root, 1]]
+
+    while stack:
+        top = stack[-1]
+        node, state =  top
+        if state == 1:
+            pre.append(node.value)
+            top[1] = 2
+            if node.left: stack.append([node.left, 1])
+        elif state == 2:
+            ino.append(node.value)
+            top[1] = 3 
+            if node.right: stack.append([node.right, 1])
+        else:
+            post.append(node.value)
+            stack.pop()
+    print(f"preorder: ", pre)
+    print(f"inorder: ", ino)
+    print(f"postorder: ", post)
+
 def level_order(root):
     if not root:
         return []
@@ -102,6 +126,8 @@ if __name__ == "__main__":
     postorder(root, out)
     print(f"postorder traversal result:", out)
 
+    all_traversal(root)
+
     arr1 = [5,3,7,2,4,6,8]
 
     root_bst = build_bst(arr1)
@@ -115,4 +141,6 @@ if __name__ == "__main__":
 
     number = kth__smallest(root_bst,k)
     print(f"{k}th  result:", number)
+
+
 
