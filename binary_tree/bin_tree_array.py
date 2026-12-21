@@ -111,9 +111,65 @@ def kth__smallest(root, k):
             return curr.value
         curr = curr.right
 
+# max depth of a tree
+# when we need to find first about children we can use postorder using recursion.
+
+def max_depth(root):
+    if not root:
+        return 0
+
+    left = max_depth(root.left)
+    right = max_depth(root.right)
+
+    return  1 + max(left,right)
+
+
+def max_depth_iterative(root):
+    if not root:
+        return 0
+    q = deque([root])
+    depth = 0
+    while q:
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left : q.append(node.left)
+            if node.right: q.append(node.right)
+        depth +=1
+    return depth
+        
+
+#check if the two tree are same or not:
+def is_same_tree(root1, root2):
+    if not root1 and not root2:
+        return True
+    if not root1 or not root2:
+        return False
+    if root1.value != root2.value:
+        return False
+    return is_same_tree(root1.left, root2.left) and is_same_tree(root1.right, root2.right)
+
+#same problem can be solved using iterative approach as well using stack or queue.
+
+def is_same_tree_iterative(root1, root2):
+    stack =  [[root1,root2]]
+    while stack:
+        node1, node2 = stack.pop()
+        if not node1 and not node2:
+            continue
+        if not node1 or not node2:
+            return False
+        if node1.value != node2.value:
+            return False
+        stack.append([node1.left, node2.left])
+        stack.append([node1.right, node2.right]) 
+    return True
+
+
+
 
 if __name__ == "__main__":
     arr = [1,2,3,4,5,6,7,8,9]
+    
     root = build_tree_from_array(arr)
     print(level_order(root))  # Output: [[1], [2, 3], [4, 5, 6]]
     out = []
@@ -141,6 +197,18 @@ if __name__ == "__main__":
 
     number = kth__smallest(root_bst,k)
     print(f"{k}th  result:", number)
+
+    arr2 = [5,3,7,2,4,6,8]
+    root2=build_tree_from_array(arr2)
+
+    arr3 = [5,3,7,2,4,6,8, 10]
+    root3=build_tree_from_array(arr3)
+
+    print(f"root2 and root3 are same:", is_same_tree(root2, root3))
+
+
+    print(f"root2 and root3 are same:", is_same_tree_iterative(root2, root3))
+    print (f"max depth of tree:", max_depth(root3))
 
 
 
