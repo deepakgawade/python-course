@@ -14,7 +14,9 @@ int totalJumps( List<int> arr){
     farthest = max(farthest , i + arr[i]);
 
     if(i==currentEnd){
-
+        if (farthest == i) {
+          return -1; // Cannot move forward
+        }
         jumps++;
 
         currentEnd = farthest;
@@ -35,10 +37,12 @@ void main(){
   List<int> nums2 = [3, 2, 1, 0, 4];
   List<int> nums3 = [4,4,2,1,4,4,1,2];
   List<int> nums4 = [2,4,1,3,2,1,1];
+  List<int> nums5 = [3,2,1,0,4];
 
   print(totalJumps(nums1)); // Output: true
   print(totalJumps(nums2)); // Output: false
   print(totalJumps(nums3)); // Output: true
   print(totalJumps(nums4)); // Output: true
+  print(totalJumps(nums5)); // Output: false
 
 }
